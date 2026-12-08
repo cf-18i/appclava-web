@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="CLAVA: tu mentor con inteligencia artificial. Destruye tus excusas. Construye en quien te quieres convertir.">
+<title>CLAVA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap">
+<style>
+/* Layout: una sola columna oscura que se enciende arriba (orbe) y amanece abajo (sol) — el mismo arco de la app. */
+:root {
+  --noche: #070806;      /* negro verdoso IQON */
+  --superficie: #111512;
+  --borde: rgba(245,241,232,0.10);
+  --tinta: #F5F1E8;
+  --suave: #A8ADA5;
+  --oro: #C9A864;
+  --oro-claro: #EBDAAE;
+  --oro-luz: #F7EFDB;
+  --verde: #1E6B52;      /* verde racing */
+  --tinta-oro: #17120A;
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --acento: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --ancho: 1120px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--noche); color: var(--tinta); font-family: var(--display); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.envoltura { max-width: var(--ancho); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 3px; border-radius: 12px; }
+.acento { font-family: var(--acento); font-style: italic; font-weight: 500; color: var(--oro-claro); letter-spacing: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--oro-claro); }
+.orbe { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF8E6, var(--oro-claro) 30%, var(--oro) 65%, #8F7640); }
+/* El orbe nunca se queda quieto: respira despacio, como en la app. */
+.orbe { animation: respira 4s ease-in-out infinite; }
+@keyframes respira { 0%,100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.08); filter: brightness(1.12); } }
+
+/* Barra */
+header { padding-block: 22px; }
+header .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.02em; text-decoration: none; }
+.marca .orbe { width: 22px; height: 22px; box-shadow: 0 0 16px rgba(201,168,100,0.5); }
+.pronto { font-size: 13px; font-weight: 600; color: var(--oro-claro); border: 1px solid rgba(201,168,100,0.4); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+
+/* Hero */
+.hero { position: relative; padding-block: 40px 90px; }
+.hero::before { content: ""; position: absolute; inset: -120px 0 0; background: radial-gradient(60% 50% at 72% 30%, rgba(201,168,100,0.16), transparent 70%), radial-gradient(50% 45% at 10% 80%, rgba(30,107,82,0.22), transparent 70%); pointer-events: none; }
+.hero .envoltura { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
+.hero h1 { margin: 18px 0 0; font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+.hero h1 .acento { display: block; margin-top: 6px; letter-spacing: -0.01em; }
+.hero p.lead { margin: 26px 0 0; max-width: 30em; font-size: 19px; line-height: 1.55; color: var(--suave); }
+.acciones { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.boton { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 16px; font-weight: 700; font-size: 16px; text-decoration: none; }
+.boton.oro { background: linear-gradient(110deg, var(--oro-claro), var(--oro) 55%, #8F7640); color: var(--tinta-oro); box-shadow: 0 10px 30px rgba(201,168,100,0.25); }
+.boton.vidrio { border: 1px solid rgba(245,241,232,0.22); color: var(--tinta); }
+.boton.vidrio:hover { border-color: var(--oro-claro); }
+
+/* Teléfono */
+.telefono { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 19; border-radius: 46px; padding: 10px; background: #1A1D19; box-shadow: 0 0 0 1px rgba(235,218,174,0.16), 0 40px 90px rgba(0,0,0,0.6); max-width: 100%; }
+.pantalla { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: var(--noche); }
+.cielo { position: absolute; inset: 0 0 52% 0; background: linear-gradient(180deg, #101A17 0%, #2B3A2C 38%, #8F7640 78%, var(--oro-claro) 100%); }
+.cielo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, transparent, var(--noche)); }
+.sol { position: absolute; left: 50%; top: 22%; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #FFFBEF, var(--oro-luz) 30%, var(--oro-claro) 60%, var(--oro)); box-shadow: 0 0 60px 16px rgba(235,218,174,0.5); animation: sale 6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes sale { from { transform: translateY(90px); } to { transform: none; } }
+.ui { position: absolute; inset: 44% 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.hora { position: absolute; top: 22px; left: 18px; right: 18px; z-index: 1; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: rgba(245,241,232,0.85); }
+.chip { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; border-radius: 999px; background: rgba(7,8,6,0.5); }
+.chip .orbe { width: 16px; height: 16px; }
+.ui h3 { margin: 0; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+.burbuja { padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: #161A15; border: 1px solid rgba(235,218,174,0.14); font-size: 12.5px; line-height: 1.45; }
+.tarea { padding: 12px; border-radius: 16px; background: var(--superficie); border: 1px solid rgba(201,168,100,0.4); display: flex; flex-direction: column; gap: 8px; }
+.tarea small { font-size: 9px; letter-spacing: 0.2em; color: var(--suave); font-weight: 600; }
+.tarea b { font-size: 13.5px; }
+.tarea .barra { height: 4px; border-radius: 3px; background: #23281F; overflow: hidden; }
+.tarea .barra i { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, var(--oro-claro), var(--oro)); }
+
+/* Tres ideas */
+.ideas { padding-block: 40px 100px; }
+.ideas h2, .pasos h2 { margin: 14px 0 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; max-width: 18em; text-wrap: balance; }
+.rejilla { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.idea { padding: 28px; border-radius: 24px; background: var(--superficie); border: 1px solid var(--borde); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.idea .muestra { height: 120px; border-radius: 16px; background: radial-gradient(80% 90% at 50% 100%, rgba(201,168,100,0.18), transparent 70%), #0C100D; display: flex; align-items: center; justify-content: center; padding: 14px; overflow: hidden; }
+.idea h3 { margin: 4px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+.idea p { margin: 0; color: var(--suave); font-size: 15.5px; }
+.nombres { height: 32px; overflow: hidden; font-family: var(--acento); font-style: italic; font-size: 30px; line-height: 32px; color: var(--oro-claro); }
+.nombres span { display: block; animation: nombres 9s ease-in-out infinite; }
+@keyframes nombres { 0%,20% { transform: translateY(0); } 25%,45% { transform: translateY(-32px); } 50%,70% { transform: translateY(-64px); } 75%,95% { transform: translateY(-96px); } 100% { transform: translateY(0); } }
+.palomita { width: 62px; height: 62px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 34px rgba(201,168,100,0.55); }
+.palomita path { stroke-dasharray: 30; animation: dibuja 3.2s ease-out infinite; }
+@keyframes dibuja { 0%,15% { stroke-dashoffset: 30; } 45%,100% { stroke-dashoffset: 0; } }
+
+/* Pasos */
+.pasos { padding-block: 20px 40px; }
+.lista-pasos { margin: 44px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: paso; }
+.lista-pasos li { position: relative; padding: 26px 26px 26px 26px; border-top: 1px solid rgba(201,168,100,0.45); counter-increment: paso; min-width: 0; }
+.lista-pasos li::before { content: counter(paso); font-family: var(--acento); font-style: italic; font-size: 40px; line-height: 1; color: var(--oro-claro); display: block; margin-bottom: 14px; }
+.lista-pasos h3 { margin: 0; font-size: 19px; font-weight: 700; }
+.lista-pasos p { margin: 8px 0 0; color: var(--suave); font-size: 15.5px; }
+
+/* Amanecer final: el cielo es una banda a todo lo ancho que se desvanece hacia arriba; nada termina en orilla dura. */
+.amanecer { padding-block: 40px 100px; text-align: center; }
+.cielo-final { position: relative; height: 300px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%); }
+.cielo-final::before { content: ""; position: absolute; left: 50%; bottom: -260px; width: 1300px; height: 620px; margin-left: -650px; border-radius: 50%; background: radial-gradient(closest-side, rgba(235,218,174,0.42), rgba(201,168,100,0.18) 45%, rgba(30,107,82,0.12) 70%, transparent 100%); animation: brilla 6s ease-in-out infinite; }
+.sol-grande { position: absolute; left: 50%; bottom: -170px; width: 340px; height: 340px; margin-left: -170px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #FFFBEF, var(--oro-luz) 25%, var(--oro-claro) 55%, var(--oro) 85%); box-shadow: 0 0 90px 24px rgba(235,218,174,0.38); animation: respira-sol 6s ease-in-out infinite; }
+@keyframes respira-sol { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes brilla { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
+.horizonte { height: 2px; background: linear-gradient(90deg, transparent, var(--oro-luz) 50%, transparent); box-shadow: 0 0 22px rgba(235,218,174,0.7); }
+.reflejo { height: 120px; margin-bottom: -80px; background: radial-gradient(50% 100% at 50% 0%, rgba(201,168,100,0.16), transparent 100%); }
+.amanecer h2 { margin: 0 auto; font-size: clamp(32px, 5vw, 58px); line-height: 1.06; font-weight: 800; letter-spacing: -0.03em; max-width: 14em; text-wrap: balance; }
+.amanecer h2 .acento { display: block; margin-top: 6px; }
+.amanecer p { margin: 22px auto 0; max-width: 32em; color: var(--suave); font-size: 18px; }
+.amanecer .acciones { justify-content: center; }
+
+footer { border-top: 1px solid var(--borde); padding-block: 28px; color: var(--suave); font-size: 13.5px; }
+footer .envoltura { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+
+/* Entrada suave (visible desde el inicio; solo se acomoda) */
+.entra { animation: entra 0.9s cubic-bezier(.2,.8,.2,1) both; }
+.entra.d1 { animation-delay: .12s; } .entra.d2 { animation-delay: .24s; } .entra.d3 { animation-delay: .36s; }
+@keyframes entra { from { transform: translateY(14px); opacity: .001; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 860px) {
+  .hero .envoltura { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .rejilla, .lista-pasos { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 20px 60px; }
+  .cielo-final { height: 230px; }
+  .sol-grande { width: 260px; height: 260px; margin-left: -130px; bottom: -130px; }
+}
+@media (max-width: 420px) {
+  .pronto { display: none; }
+  .hero p.lead { font-size: 17px; }
+  .boton { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol, .nombres span, .palomita path, .entra, .orbe, .sol-grande, .cielo-final::before { animation: none; }
+  .palomita path { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="envoltura">
+    <a class="marca" href="#inicio"><span class="orbe" aria-hidden="true"></span>CLAVA</a>
+    <span class="pronto">Muy pronto en iPhone</span>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="envoltura">
+      <div>
+        <span class="eyebrow entra">Tu mentor con inteligencia artificial</span>
+        <h1 class="entra d1">Destruye tus excusas.<span class="acento">Construye en quien te quieres convertir.</span></h1>
+        <p class="lead entra d2">CLAVA te conoce, se acuerda de ti y te acompaña paso a paso hacia tu meta. Con tu tiempo, tus ganas y tus recursos.</p>
+        <div class="acciones entra d3">
+          <a class="boton oro" href="#empieza">Así empieza</a>
+          <a class="boton vidrio" href="#mentor">Conoce a tu mentor</a>
+        </div>
+      </div>
+
+      <div class="telefono entra d2" role="img" aria-label="Pantalla de CLAVA en la mañana: el mentor saluda a Vale y le recuerda su paso del día.">
+        <div class="pantalla">
+          <div class="cielo"></div>
+          <div class="sol"></div>
+          <div class="hora"><span>7:10</span><span class="chip"><span class="orbe"></span>Nova</span></div>
+          <div class="ui">
+            <span class="eyebrow" style="font-size:9.5px">Martes · ejemplo</span>
+            <h3>Buenos días,<br><span class="acento">Vale.</span></h3>
+            <div class="burbuja">Hoy toca ofrecer tus velas a 2 compañeras. ¿A las 6 te late?</div>
+            <div class="tarea"><small>HOY · 1 DE 2</small><b>Ofrecer tus velas a 2 compañeras</b><span class="barra"><i></i></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ideas" id="mentor">
+    <div class="envoltura">
+      <span class="eyebrow">Por qué CLAVA</span>
+      <h2>Un coach de vida <span class="acento">en tu bolsillo.</span></h2>
+      <div class="rejilla">
+        <article class="idea">
+          <div class="muestra"><div class="nombres" aria-hidden="true"><span>Nova</span><span>Atlas</span><span>Ciro</span><span>Alma</span></div></div>
+          <h3>Un mentor con nombre propio</h3>
+          <p>Cada persona tiene el suyo. Aprende de tu vida y te habla como a ti te funciona.</p>
+        </article>
+        <article class="idea">
+          <div class="muestra"><div class="tarea" style="width:100%"><small>A TU MEDIDA</small><b>10 min · Caminar antes de cenar</b><span class="barra"><i style="width:70%"></i></span></div></div>
+          <h3>Un plan hecho para ti</h3>
+          <p>Nada genérico. Pasos chiquitos que eligen juntos, según tu tiempo y tu realidad.</p>
+        </article>
+        <article class="idea">
+          <div class="muestra"><div class="palomita orbe" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17120A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+          <h3>Celebra contigo</h3>
+          <p>Cuando cumples, te felicita y te pregunta cómo te fue. Si un día no sale, se ajusta.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos" id="empieza">
+    <div class="envoltura">
+      <span class="eyebrow">Así empieza</span>
+      <h2>Tres pasos y <span class="acento">ya vas en camino.</span></h2>
+      <ol class="lista-pasos">
+        <li><h3>Cuéntale cómo vives</h3><p>Un diagnóstico de 20 a 40 minutos. Se guarda solo, así que puedes pausarlo.</p></li>
+        <li><h3>Conoce a tu mentor</h3><p>Hecho con lo que le contaste. Nadie más en CLAVA tiene el mismo.</p></li>
+        <li><h3>Da tu primer paso</h3><p>Firmas tu compromiso y arman juntos tu primera semana.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="amanecer" aria-labelledby="cierre">
+    <div class="cielo-final" aria-hidden="true"><div class="sol-grande"></div></div>
+    <div class="horizonte" aria-hidden="true"></div>
+    <div class="reflejo" aria-hidden="true"></div>
+    <div class="envoltura">
+      <h2 id="cierre">Nadie va a venir a salvarte.<span class="acento">Pero aquí no vas solo.</span></h2>
+      <p>CLAVA llega muy pronto a iPhone.</p>
+      <div class="acciones">
+        <span class="boton oro" role="note">Muy pronto en App Store</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span>© 2026 CLAVA</span>
+    <span>Hecho para quien quiere cambiar de verdad.</span>
+    <span><a href="/terminos/">Términos de uso</a> · <a href="/privacidad/">Aviso de privacidad</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
